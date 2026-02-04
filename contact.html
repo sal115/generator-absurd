@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Contactează-ne (Dacă Poți)</title>
+    <style>
+        body { background: #121212; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        .box { background: #1e1e1e; padding: 40px; border-radius: 20px; border: 2px solid #ff00ff; text-align: center; width: 350px; position: relative; }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: none; background: #333; color: white; }
+        #btnTrimite {
+            background: #ff00ff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 50px;
+            position: absolute; /* Esențial pentru a fugi */
+            transition: 0.1s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Contactează Maestrul</h2>
+    <p>Ai o sugestie? Trimite-o (succes!):</p>
+    <input type="text" placeholder="Numele tău...">
+    <textarea id="mesaj" placeholder="Scrie aici (maximum 10 caractere, altfel se șterge)..." oninput="verificaLungime()"></textarea>
+    
+    <div style="height: 60px; position: relative; margin-top: 20px;">
+        <button id="btnTrimite" onmouseover="fugiDeMouse()" onclick="felicitari()">TRIMITE</button>
+    </div>
+</div>
+
+<script>
+    function fugiDeMouse() {
+        const btn = document.getElementById("btnTrimite");
+        // Generează poziții noi în interiorul boxei de contact
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 100 - 50;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function verificaLungime() {
+        const txt = document.getElementById("mesaj");
+        if (txt.value.length > 15) {
+            txt.value = "";
+            alert("Prea multe cuvinte! Maestrul nu are timp să citească romane.");
+        }
+    }
+
+    function felicitari() {
+        alert("BRAVO! Ai reușit să apeși butonul. Mesajul tău a fost trimis direct în gaura neagră a internetului. Nu te va contacta nimeni.");
+    }
+</script>
+
+</body>
+</html>

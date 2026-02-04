@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendarul Haosului Galactic</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #00ff41; /* Verde Matrix */
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .calendar-container {
+            border: 3px solid #00ff41;
+            padding: 20px;
+            max-width: 600px;
+            box-shadow: 0 0 20px #00ff41;
+        }
+        h1 { text-align: center; text-transform: uppercase; border-bottom: 2px solid #00ff41; padding-bottom: 10px; }
+        .zi-eveniment {
+            border: 1px solid #00ff41;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(0, 255, 65, 0.1);
+        }
+        .data { font-weight: bold; color: #fff; background: #00ff41; padding: 2px 5px; color: black; }
+        .titlu-eveniment { font-size: 1.2rem; display: block; margin-top: 5px; color: #fff; }
+        .descriere { font-size: 0.9rem; font-style: italic; }
+        .urgent { color: red; font-weight: bold; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="calendar-container">
+    <h1>🗓️ Agenda Haosului</h1>
+    <div id="lista-evenimente"></div>
+</div>
+
+<script>
+    const evenimenteFantastice = [
+        "Campionatul Mondial de Privit Tavanul",
+        "Marea Migrație a Șosetelor spre cealaltă dimensiune",
+        "Ziua în care gravitația funcționează doar cu intermitențe",
+        "Festivalul Internațional al Pisicilor care latră",
+        "Maratonul de mâncat pufuleți cu bețișoarele",
+        "Procesul istoric: Omul vs. Algoritmul de recomandări YouTube",
+        "Încoronarea oficială a unui cartof ca rege al sufrageriei",
+        "Invazia extraterestră (amânată din cauza traficului)",
+        "Gala premiilor pentru cea mai nereușită glumă",
+        "Ziua Națională a Somnului în timpul ședințelor"
+    ];
+
+    const descrieri = [
+        "Se recomandă purtarea unei căști din folie de aluminiu.",
+        "Atenție: Accesul permis doar cu buletinul de visător.",
+        "Participanții vor primi diplome de merit din brânză topită.",
+        "Vă rugăm să nu hrăniți unicornii de pază.",
+        "Eveniment sponsorizat de Federația Melcilor Grăbiți."
+    ];
+
+    function genereazaCalendar() {
+        const container = document.getElementById("lista-evenimente");
+        const azi = new Date();
+
+        for (let i = 0; i < 5; i++) {
+            let dataViitoare = new Date();
+            dataViitoare.setDate(azi.getDate() + i);
+            
+            let dataFormatata = dataViitoare.toLocaleDateString('ro-RO', { day: 'numeric', month: 'long' });
+            let evAleator = evenimenteFantastice[Math.floor(Math.random() * evenimenteFantastice.length)];
+            let descAleatoare = descrieri[Math.floor(Math.random() * descrieri.length)];
+            
+            let html = `
+                <div class="zi-eveniment">
+                    <span class="data">${i === 0 ? "AZI - " : ""}${dataFormatata}</span>
+                    <span class="titlu-eveniment">${evAleator}</span>
+                    <p class="descriere">${descAleatoare}</p>
+                    ${i === 0 ? '<span class="urgent">⚠️ EVENIMENT ÎN DESFĂȘURARE</span>' : ''}
+                </div>
+            `;
+            container.innerHTML += html;
+        }
+    }
+
+    genereazaCalendar();
+</script>
+
+</body>
+</html>

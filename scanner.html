@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanner Biometric V2.0 - Ultra Rău</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #001f3f, #000);
+            color: #00d4ff;
+            font-family: 'Orbitron', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        .scanner-box {
+            border: 3px solid #00d4ff;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.5);
+            background: rgba(0, 0, 0, 0.9);
+            width: 350px;
+            position: relative;
+        }
+        .fingerprint {
+            font-size: 100px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .fingerprint:active {
+            transform: scale(0.8);
+            filter: hue-rotate(150deg) drop-shadow(0 0 20px red);
+        }
+        #loading { display: none; font-weight: bold; color: #ff0055; margin-bottom: 10px; }
+        .progress-bar {
+            width: 100%; height: 15px; background: #111;
+            border-radius: 10px; overflow: hidden; display: none;
+            border: 1px solid #00d4ff;
+        }
+        .progress-fill { width: 0%; height: 100%; background: #00d4ff; transition: width 0.1s; }
+        #rezultat { font-size: 1.4rem; margin-top: 20px; min-height: 80px; }
+        .mesaj-extra { font-size: 0.9rem; color: #ffcc00; margin-top: 10px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="scanner-box">
+    <h2 style="letter-spacing: 3px;">SCANNER AGE-MASTER</h2>
+    <p>Ține apăsat pentru analiză moleculară:</p>
+    
+    <div class="fingerprint" id="scanBtn" 
+         onmousedown="startScan()" onmouseup="stopScan()" 
+         ontouchstart="startScan()" ontouchend="stopScan()">🧬</div>
+    
+    <div id="loading">SE ANALIZEAZĂ ADN-ul...</div>
+    <div class="progress-bar" id="pBar"><div class="progress-fill" id="pFill"></div></div>
+    
+    <div id="rezultat"></div>
+</div>
+
+<script>
+    let timer;
+    let progress = 0;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function beep(freq, duration) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.frequency.value = freq;
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function startScan() {
+        document.getElementById("rezultat").innerText = "";
+        document.getElementById("loading").style.display = "block";
+        document.getElementById("pBar").style.display = "block";
+        progress = 0;
+        
+        timer = setInterval(() => {
+            progress += 2;
+            document.getElementById("pFill").style.width = progress + "%";
+            if(progress % 10 === 0) beep(400 + progress * 2, 0.1);
+            
+            if (progress >= 100) {
+                clearInterval(timer);
+                afiseazaVarsta();
+            }
+        }, 50);
+    }
+
+    function stopScan() {
+        if (progress < 100) {
+            clearInterval(timer);
+            beep(100, 0.5);
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("pBar").style.display = "none";
+            document.getElementById("rezultat").innerHTML = "<span style='color:red'>EROARE!<br>Deget instabil. Reluați!</span>";
+        }
+    }
+
+    function afiseazaVarsta() {
+        const intervale = [
+            {v: "10-20 ani", m: "Ești încă la stadiul de pufuleți. 🍼"},
+            {v: "20-30 ani", m: "Tinerețe, haine grele... și rate la bancă. 💸"},
+            {v: "50-60 ani", m: "Ai început să cauți oferte la medicamente? 💊"},
+            {v: "80-90 ani", m: "Timpul trece, pensia... mai vedem. 👵"},
+            {v: "110+ ani", m: "Ești oficial o fosilă vie! Felicitări! 🦖"}
+        ];
+        
+        const r = intervale[Math.floor(Math.random() * intervale.length)];
+        beep(800, 0.2);
+        setTimeout(() => beep(1000, 0.4), 200);
+
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("pBar").style.display = "none";
+        document.getElementById("rezultat").innerHTML = `
+            VÂRSTĂ DETECTATĂ:<br><strong style="color:#ffcc00">${r.v}</strong><br>
+            <span class="mesaj-extra">${r.m}</span>
+        `;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator de Haos cu Share</title>
+    <style>
+        body {
+            background: #0f0c29;
+            background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        input {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            width: 80%;
+            outline: none;
+            text-align: center;
+        }
+        button {
+            background: #ff0055;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: 0.3s;
+            margin: 5px;
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255,0,85,0.4); }
+        
+        .whatsapp-btn {
+            background: #25D366;
+            display: none; /* Ascuns până se generează o poveste */
+        }
+        .whatsapp-btn:hover { background: #128C7E; box-shadow: 0 5px 15px rgba(37,211,102,0.4); }
+
+        #poveste {
+            margin: 25px 0;
+            font-size: 1.2rem;
+            min-height: 60px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📜 Povestea Ta</h1>
+    <input type="text" id="numeUtilizator" placeholder="Scrie un nume aici...">
+    <br>
+    <button onclick="genereazaPoveste()">Generează Haos</button>
+    
+    <div id="poveste">...</div>
+    
+    <button id="btnWA" class="whatsapp-btn" onclick="trimiteWhatsApp()">Trimite pe WhatsApp 📱</button>
+</div>
+
+<script>
+    let povesteUltima = "";
+
+    function genereazaPoveste() {
+        const numeInput = document.getElementById("numeUtilizator").value.trim();
+        const personaje = ["Un robot ruginit", "Cătălin Botezatu", "O șosetă cu găuri", "Un pui de dac", "Un influencer deghizat în sarmale"];
+        const protagonist = numeInput !== "" ? numeInput : personaje[Math.floor(Math.random() * personaje.length)];
+
+        const locuri = ["într-o shaormerie din spațiu", "pe un server de Minecraft", "la coadă la vaccinare pentru lene", "într-un lift blocat cu un clovn", "la primăria din orașul invizibil"];
+        const actiuni = ["a început să cânte operă în chineză", "a încercat să fure luna cu o furculiță", "a dat scroll pe TikTok până a întinerit", "a provocat un router la duel", "a vândut castraveți la preț de iPhone"];
+        const finaluri = ["iar acum este faimos pe tot grupul de familie.", "și totul a fost filmat de un porumbel.", "lucru care a declanșat o ploaie de pufuleți.", "apoi s-a trezit transpirat.", "și de atunci nu mai are voie să folosească Wi-Fi."];
+
+        povesteUltima = `${protagonist} ${locuri[Math.floor(Math.random() * locuri.length)]} ${actiuni[Math.floor(Math.random() * actiuni.length)]}, ${finaluri[Math.floor(Math.random() * finaluri.length)]}`;
+        
+        document.getElementById("poveste").innerText = povesteUltima;
+        document.getElementById("btnWA").style.display = "inline-block"; // Afișăm butonul de WhatsApp
+    }
+
+    function trimiteWhatsApp() {
+        const text = encodeURIComponent("Uite ce poveste absurdă am generat: \n\n" + povesteUltima);
+        window.open(`https://wa.me{text}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
